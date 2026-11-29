@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
@@ -12,6 +12,7 @@ import { MoneyPipe } from '../../pipes';
  */
 @Component({
   selector: 'app-cash',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cash.html',
   imports: [RouterLink, IconComponent, OpSheetComponent, MoneyPipe],
 })

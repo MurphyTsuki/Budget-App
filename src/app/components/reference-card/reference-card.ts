@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { BudgetStore } from '../../budget-store';
@@ -18,6 +18,7 @@ import { IconComponent } from '../icon/icon';
  */
 @Component({
   selector: 'app-reference-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './reference-card.html',
   imports: [FormsModule, AmountFieldComponent, DateFieldComponent, IconComponent, FrDatePipe, MoneyPipe],
 })

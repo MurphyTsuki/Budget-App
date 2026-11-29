@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
@@ -22,11 +22,12 @@ export function percentClass(percent: number | null): string {
 }
 
 /**
- * Budget d'un mois : alerte rouge s'il n'est pas défini, sinon la consommation des 12 catégories.
+ * Budget d'un mois : alerte rouge s'il n'est pas défini, sinon la consommation de chaque catégorie.
  * Adresses : #/budget (mois en cours) et #/budget/2026-12.
  */
 @Component({
   selector: 'app-budget',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './budget.html',
   imports: [RouterLink, CategorySheetComponent, IconComponent, MoneyPipe],
 })

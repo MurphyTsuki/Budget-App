@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
 import { BudgetStore } from '../../budget-store';
 import { IconComponent } from '../../components/icon/icon';
@@ -16,6 +16,7 @@ type Filter = 'tout' | AccountKey;
  */
 @Component({
   selector: 'app-journal',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './journal.html',
   imports: [IconComponent, OpRowComponent, SortChipsComponent, MoneyPipe],
 })

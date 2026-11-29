@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 /* Tracés des icônes (grille 24×24, trait de 1,7) */
 const ICONS: Record<string, string[]> = {
@@ -57,6 +57,7 @@ const ICONS: Record<string, string[]> = {
 /** Icône au trait (couleur = couleur du texte). Utilisation : <app-icon name="basket" /> */
 @Component({
   selector: 'app-icon',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <svg viewBox="0 0 24 24" aria-hidden="true">
       @for (d of paths(); track $index) {

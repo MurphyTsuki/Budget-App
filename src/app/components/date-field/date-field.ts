@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, input, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, model, signal } from '@angular/core';
 
 import { FIRST_MONTH, MONTHS, pad2, parseFrDate, isoToFr, todayISO } from '../../utils';
 
@@ -14,6 +14,7 @@ const [FIRST_YEAR, FIRST_MONTH_INDEX] = [Number(FIRST_MONTH.slice(0, 4)), Number
  */
 @Component({
   selector: 'app-date-field',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './date-field.html',
 })
 export class DateFieldComponent {

@@ -99,13 +99,24 @@ function saveSettings(settings: DriveSettings): void {
 
 /* ---------- File d'attente (IndexedDB : les photos sont trop grosses pour le localStorage) ---------- */
 
+/** Connexion ouverte une seule fois, puis réutilisée */
+let database: Promise<IDBDatabase> | undefined;
+
 function openDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
+  database ??= new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, 1);
     request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: 'opId' });
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      // Connexion fermée par le navigateur : la prochaine opération en rouvre une
+      request.result.onclose = () => (database = undefined);
+      resolve(request.result);
+    };
+    request.onerror = () => {
+      database = undefined;
+      reject(request.error);
+    };
   });
+  return database;
 }
 
 async function withStore<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {

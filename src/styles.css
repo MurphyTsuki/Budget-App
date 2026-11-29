@@ -195,13 +195,6 @@ h3 {
   gap: 12px;
 }
 
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 16px 0 12px;
-}
-
 .field {
   display: grid;
   gap: 8px;
@@ -419,13 +412,10 @@ h3 {
   border-color: transparent;
 }
 
-.pill {
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(28, 24, 21, 0.7);
-  border: 1px solid var(--line);
-  font-size: 12px;
-  white-space: nowrap;
+/* Date en raccourcis : les pastilles, puis le calendrier pour « Autre date » */
+.date-choice {
+  display: grid;
+  gap: 12px;
 }
 
 /* ---------- Barre de navigation flottante ---------- */
@@ -580,10 +570,6 @@ h3 {
   background: var(--panel-strong);
 }
 
-.op.ignored {
-  opacity: 0.4;
-}
-
 .op-info {
   flex: 1;
   min-width: 0;
@@ -617,25 +603,6 @@ h3 {
 
 .op-amount.muted {
   color: var(--muted);
-}
-
-.op-delete {
-  width: 30px;
-  height: 30px;
-  margin-right: -4px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--faint);
-}
-
-.op-delete:hover {
-  color: var(--danger);
-}
-
-.op-delete .icon {
-  width: 16px;
-  height: 16px;
 }
 
 /* ---------- Ajouter ---------- */
@@ -1371,10 +1338,6 @@ h3 {
   font-size: 28px;
   font-weight: 200;
   font-variant-numeric: tabular-nums;
-}
-
-.account-card .label.tint {
-  color: var(--c);
 }
 
 .account-card > .icon {

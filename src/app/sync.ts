@@ -1,7 +1,6 @@
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
 
 import { BudgetStore, SyncState } from './budget-store';
-import { exportCsv } from './csv';
 import { PhotoService } from './photos';
 import {
   normalizeBudgets,
@@ -71,12 +70,11 @@ export class SyncService {
   private again = false;
 
   constructor() {
-    // Chaque modification sur l'appareil part vers le Drive après un court délai
+    // Chaque modification sur l'appareil part vers le Drive après un court délai (rien sans Drive relié)
     effect(() => {
-      const current = serializeState(this.store.syncState());
-      untracked(() => {
-        if (current !== this.lastSynced) this.schedule();
-      });
+      if (!this.drive.configured()) return;
+      this.store.syncState();
+      untracked(() => this.schedule());
     });
     window.addEventListener('online', () => void this.sync());
     document.addEventListener('visibilitychange', () => {
@@ -84,9 +82,13 @@ export class SyncService {
     });
   }
 
+  /** Plusieurs saisies d'affilée = une seule comparaison et un seul envoi */
   private schedule(): void {
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => void this.sync(), DEBOUNCE);
+    this.timer = setTimeout(() => {
+      // Données identiques à la dernière synchro (par exemple celles qu'elle vient d'appliquer) : rien à envoyer
+      if (serializeState(this.store.syncState()) !== this.lastSynced) void this.sync();
+    }, DEBOUNCE);
   }
 
   async sync(): Promise<void> {
@@ -112,6 +114,8 @@ export class SyncService {
           this.store.applySynced(merged);
         }
         if (!remote || mergedText !== serializeState(remote)) {
+          // Le code du CSV n'est chargé qu'au premier envoi
+          const { exportCsv } = await import('./csv');
           const savedAt = Date.now();
           const pushed = await this.drive.call({
             action: 'push',

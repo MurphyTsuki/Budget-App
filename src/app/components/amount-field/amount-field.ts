@@ -1,4 +1,4 @@
-import { Component, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 
 import { cleanAmountText } from '../../utils';
 
@@ -10,6 +10,7 @@ import { cleanAmountText } from '../../utils';
  */
 @Component({
   selector: 'app-amount-field',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './amount-field.html',
 })
 export class AmountFieldComponent {

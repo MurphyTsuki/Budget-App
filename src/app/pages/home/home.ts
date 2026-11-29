@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
@@ -12,6 +12,7 @@ const REMINDER_DAYS = 5;
 /** Accueil : le mois en cours et le grand cristal du budget. */
 @Component({
   selector: 'app-home',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
   imports: [RouterLink, CrystalComponent, IconComponent],
 })

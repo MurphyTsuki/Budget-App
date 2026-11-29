@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
@@ -16,6 +16,7 @@ import { monthLabel, todayISO } from '../../utils';
  */
 @Component({
   selector: 'app-accounts',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './accounts.html',
   imports: [RouterLink, IconComponent, MoneyPipe],
   host: { '(document:keydown.escape)': 'closeImport(); driveOpen.set(false)' },
@@ -41,11 +42,18 @@ export class AccountsComponent {
 
   // Synchro téléphone ↔ PC
   protected readonly sync = inject(SyncService);
+  /** Heure actuelle, rafraîchie toutes les 30 s pour que « il y a 3 min » reste juste */
+  private readonly now = signal(Date.now());
+
+  constructor() {
+    const timer = setInterval(() => this.now.set(Date.now()), 30000);
+    inject(DestroyRef).onDestroy(() => clearInterval(timer));
+  }
 
   /** « il y a 3 min » */
   protected since(time: number): string {
     if (!time) return 'jamais';
-    const minutes = Math.round((Date.now() - time) / 60000);
+    const minutes = Math.round((this.now() - time) / 60000);
     if (minutes < 1) return 'à l’instant';
     if (minutes < 60) return `il y a ${minutes} min`;
     const hours = Math.round(minutes / 60);

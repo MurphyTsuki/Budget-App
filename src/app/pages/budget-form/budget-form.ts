@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
@@ -17,6 +17,7 @@ import { routeMonth } from '../budget/budget';
  */
 @Component({
   selector: 'app-budget-form',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './budget-form.html',
   imports: [RouterLink, AmountFieldComponent, CategorySheetComponent, IconComponent, MoneyPipe],
 })

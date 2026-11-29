@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
 
 import { BudgetStore } from '../../budget-store';
 import { Operation } from '../../models';
@@ -22,6 +22,7 @@ export function readFuelFields(km: string, left: string): Pick<Operation, 'odome
  */
 @Component({
   selector: 'app-fuel-fields',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AmountFieldComponent],
   template: `
     <div class="fuel-fields">

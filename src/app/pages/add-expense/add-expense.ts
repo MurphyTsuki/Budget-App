@@ -1,10 +1,10 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { BudgetStore } from '../../budget-store';
 import { AmountFieldComponent } from '../../components/amount-field/amount-field';
-import { DateFieldComponent } from '../../components/date-field/date-field';
 import { CategorySheetComponent } from '../../components/category-sheet/category-sheet';
+import { DateChoice, DateChoiceComponent, dateOfChoice } from '../../components/date-choice/date-choice';
 import { FuelFieldsComponent, readFuelFields } from '../../components/fuel-fields/fuel-fields';
 import { IconComponent } from '../../components/icon/icon';
 import { PhotoFieldComponent } from '../../components/photo-field/photo-field';
@@ -12,19 +12,18 @@ import { FUEL_CATEGORY } from '../../models';
 import { PhotoService } from '../../photos';
 import { MoneyPipe } from '../../pipes';
 import { UiService } from '../../ui.service';
-import { DATE_ERROR, addDaysISO, formatMoney, monthLabel, monthOf, parseAmount, parseFrDate, todayISO } from '../../utils';
-
-type DateChoice = 'today' | 'yesterday' | 'other';
+import { DATE_ERROR, formatMoney, monthLabel, monthOf, parseAmount, todayISO } from '../../utils';
 
 /** Bouton « + » : dépense en espèces, montant en grand, une catégorie en tuile, date en raccourcis. */
 @Component({
   selector: 'app-add-expense',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './add-expense.html',
   imports: [
     FormsModule,
     AmountFieldComponent,
     CategorySheetComponent,
-    DateFieldComponent,
+    DateChoiceComponent,
     FuelFieldsComponent,
     IconComponent,
     PhotoFieldComponent,
@@ -36,7 +35,6 @@ export class AddExpenseComponent {
   private readonly ui = inject(UiService);
   private readonly photos = inject(PhotoService);
 
-
   protected readonly description = signal('');
   protected readonly amount = signal('');
   protected readonly category = signal('');
@@ -45,12 +43,7 @@ export class AddExpenseComponent {
   protected readonly photo = signal<Blob | null>(null);
   protected readonly photoName = signal('');
   /** Date choisie (null si « Autre date » est invalide) */
-  private readonly date = computed(() => {
-    const choice = this.dateChoice();
-    if (choice === 'today') return todayISO();
-    if (choice === 'yesterday') return addDaysISO(todayISO(), -1);
-    return parseFrDate(this.otherDate().trim());
-  });
+  private readonly date = computed(() => dateOfChoice(this.dateChoice(), this.otherDate()));
   /** Catégories du budget du mois de la dépense */
   protected readonly categories = computed(() => this.store.categoriesOf(monthOf(this.date() ?? todayISO())));
 

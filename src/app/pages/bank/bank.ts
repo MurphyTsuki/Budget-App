@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
@@ -10,7 +10,7 @@ import { monthOf, round2, todayISO } from '../../utils';
 
 /** Les trois façons de dépenser depuis la banque */
 const EXPENSE_CHOICES: { kind: SheetKind; title: string; text: string; icon: string }[] = [
-  { kind: 'achat-en-ligne', title: 'Achat en ligne', text: 'Tu choisis la catégorie parmi les 12', icon: 'cart' },
+  { kind: 'achat-en-ligne', title: 'Achat en ligne', text: 'Tu choisis la catégorie', icon: 'cart' },
   { kind: 'retrait-banque', title: 'Retrait bancaire', text: 'Ajouté automatiquement aux espèces · hors budget', icon: 'out' },
   { kind: 'virement', title: 'Virement bancaire', text: 'Imprévu par défaut, ou la catégorie de ton choix', icon: 'send' },
 ];
@@ -18,6 +18,7 @@ const EXPENSE_CHOICES: { kind: SheetKind; title: string; text: string; icon: str
 /** Compte bancaire (BRED) : solde, solde de référence, revenus et dépenses. Adresse : #/comptes/banque */
 @Component({
   selector: 'app-bank',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './bank.html',
   imports: [RouterLink, IconComponent, OpSheetComponent, ReferenceCardComponent, MoneyPipe],
 })

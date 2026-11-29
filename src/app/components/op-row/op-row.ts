@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 
 import { BudgetStore } from '../../budget-store';
 import { PhotoService } from '../../photos';
@@ -29,6 +29,7 @@ const MOVE_LABELS = {
  */
 @Component({
   selector: 'app-op-row',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="bubble" [class.tinted]="look().color" [style.--c]="look().color"><app-icon [name]="look().icon" /></span>
     <span class="op-info">

@@ -6,7 +6,7 @@ export type ReferenceKey = 'banque' | 'mvola';
 
 /**
  * Type d'opération :
- * - depense : argent dépensé depuis un compte, toujours rangé dans une des 12 catégories ;
+ * - depense : argent dépensé depuis un compte, toujours rangé dans une catégorie du budget ;
  * - revenu : argent qui entre sur un compte (salaire, espèces reçues...) ;
  * - retrait-banque / depot-mvola / retrait-mvola : argent qui passe d'un compte à l'autre (hors budget).
  */
@@ -119,7 +119,7 @@ export interface Category {
   color: string;
 }
 
-/** Les 12 catégories du budget mensuel. */
+/** Les 12 catégories de départ du budget mensuel. */
 export const CATEGORIES: readonly Category[] = [
   { name: 'Couple', icon: 'heart', color: '#f08fa8' },
   { name: 'Bien-être', icon: 'leaf', color: '#9fd9c0' },
@@ -161,12 +161,11 @@ export function setCustomCategories(list: readonly Category[]): void {
   customCategories = list;
 }
 
-export function allCategories(): Category[] {
-  return [...CATEGORIES, ...customCategories];
-}
-
 export function findCategory(name: string | null): Category {
-  return allCategories().find((c) => c.name === name) ?? { name: name ?? '', icon: 'tag', color: '#a3978a' };
+  return (
+    CATEGORIES.find((c) => c.name === name) ??
+    customCategories.find((c) => c.name === name) ?? { name: name ?? '', icon: 'tag', color: '#a3978a' }
+  );
 }
 
 /** Nom de catégorie acceptable (une des 12 de départ ou une catégorie créée) */

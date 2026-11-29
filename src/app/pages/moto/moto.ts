@@ -1,10 +1,10 @@
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
 import { AmountFieldComponent } from '../../components/amount-field/amount-field';
-import { DateFieldComponent } from '../../components/date-field/date-field';
+import { DateChoice, DateChoiceComponent, choiceOfDate, dateOfChoice } from '../../components/date-choice/date-choice';
 import { IconComponent } from '../../components/icon/icon';
 import { findCategory, FUEL_CATEGORY, MotoReading } from '../../models';
 import { MotoEvent, motoStats } from '../../moto';
@@ -12,20 +12,16 @@ import { MoneyPipe } from '../../pipes';
 import { UiService } from '../../ui.service';
 import {
   DATE_ERROR,
-  addDaysISO,
   amountToInput,
   dayLabel,
   formatMoney,
   formatNumber,
-  isoToFr,
   monthOf,
   parseAmount,
-  parseFrDate,
   parseNumber,
   todayISO,
 } from '../../utils';
 
-type DateChoice = 'today' | 'yesterday' | 'other';
 /** km/L ou L/100 km */
 type Unit = 'kml' | 'l100';
 
@@ -45,8 +41,9 @@ function loadUnit(): Unit {
  */
 @Component({
   selector: 'app-moto',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './moto.html',
-  imports: [FormsModule, RouterLink, AmountFieldComponent, DateFieldComponent, IconComponent, MoneyPipe],
+  imports: [FormsModule, RouterLink, AmountFieldComponent, DateChoiceComponent, IconComponent, MoneyPipe],
 })
 export class MotoComponent {
   protected readonly store = inject(BudgetStore);
@@ -131,10 +128,10 @@ export class MotoComponent {
   }
 
   private edit(reading: MotoReading): void {
-    const today = todayISO();
+    const { choice, other } = choiceOfDate(reading.date);
     this.editing.set(reading);
-    this.dateChoice.set(reading.date === today ? 'today' : reading.date === addDaysISO(today, -1) ? 'yesterday' : 'other');
-    this.otherDate.set(isoToFr(reading.date));
+    this.dateChoice.set(choice);
+    this.otherDate.set(other);
     this.km.set(reading.km === null ? '' : amountToInput(reading.km));
     this.left.set(reading.fuelLeft === null ? '' : amountToInput(reading.fuelLeft));
     this.added.set(reading.added === null ? '' : amountToInput(reading.added));
@@ -149,9 +146,7 @@ export class MotoComponent {
   }
 
   protected submit(): void {
-    const choice = this.dateChoice();
-    const date =
-      choice === 'today' ? todayISO() : choice === 'yesterday' ? addDaysISO(todayISO(), -1) : parseFrDate(this.otherDate().trim());
+    const date = dateOfChoice(this.dateChoice(), this.otherDate());
     const read = (text: string) => (text.trim() === '' ? null : parseNumber(text));
     const km = read(this.km());
     const fuelLeft = read(this.left());

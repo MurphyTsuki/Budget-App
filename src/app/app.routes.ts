@@ -1,36 +1,35 @@
 import { Routes } from '@angular/router';
 
-import { AccountsComponent } from './pages/accounts/accounts';
-import { AddExpenseComponent } from './pages/add-expense/add-expense';
-import { BankComponent } from './pages/bank/bank';
-import { BudgetCategoryComponent } from './pages/budget-category/budget-category';
-import { BudgetFormComponent } from './pages/budget-form/budget-form';
-import { BudgetComponent } from './pages/budget/budget';
-import { CashComponent } from './pages/cash/cash';
 import { HomeComponent } from './pages/home/home';
-import { JournalComponent } from './pages/journal/journal';
-import { MotoComponent } from './pages/moto/moto';
-import { MvolaComponent } from './pages/mvola/mvola';
 
 /*
  * Adresses :
  *   #/accueil  #/budget  #/budget/2026-12  #/budget/2026-12/definir  #/budget/2026-12/categorie/Essence
  *   #/ajouter  #/depenses  #/comptes  #/comptes/banque  #/comptes/especes  #/comptes/mvola  #/moto
+ *
+ * L'accueil est chargé tout de suite ; les autres pages seulement à leur première ouverture
+ * (l'appli démarre plus vite, et le service worker les garde pour le mode hors ligne).
  */
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'accueil' },
   { path: 'accueil', component: HomeComponent },
-  { path: 'budget', component: BudgetComponent },
-  { path: 'budget/:month', component: BudgetComponent },
-  { path: 'budget/:month/definir', component: BudgetFormComponent },
-  { path: 'budget/:month/categorie/:category', component: BudgetCategoryComponent },
-  { path: 'ajouter', component: AddExpenseComponent },
-  { path: 'depenses', component: JournalComponent },
-  { path: 'comptes', component: AccountsComponent },
-  { path: 'comptes/banque', component: BankComponent },
-  { path: 'comptes/especes', component: CashComponent },
-  { path: 'comptes/mvola', component: MvolaComponent },
-  { path: 'moto', component: MotoComponent },
+  { path: 'budget', loadComponent: () => import('./pages/budget/budget').then((m) => m.BudgetComponent) },
+  { path: 'budget/:month', loadComponent: () => import('./pages/budget/budget').then((m) => m.BudgetComponent) },
+  {
+    path: 'budget/:month/definir',
+    loadComponent: () => import('./pages/budget-form/budget-form').then((m) => m.BudgetFormComponent),
+  },
+  {
+    path: 'budget/:month/categorie/:category',
+    loadComponent: () => import('./pages/budget-category/budget-category').then((m) => m.BudgetCategoryComponent),
+  },
+  { path: 'ajouter', loadComponent: () => import('./pages/add-expense/add-expense').then((m) => m.AddExpenseComponent) },
+  { path: 'depenses', loadComponent: () => import('./pages/journal/journal').then((m) => m.JournalComponent) },
+  { path: 'comptes', loadComponent: () => import('./pages/accounts/accounts').then((m) => m.AccountsComponent) },
+  { path: 'comptes/banque', loadComponent: () => import('./pages/bank/bank').then((m) => m.BankComponent) },
+  { path: 'comptes/especes', loadComponent: () => import('./pages/cash/cash').then((m) => m.CashComponent) },
+  { path: 'comptes/mvola', loadComponent: () => import('./pages/mvola/mvola').then((m) => m.MvolaComponent) },
+  { path: 'moto', loadComponent: () => import('./pages/moto/moto').then((m) => m.MotoComponent) },
   // Anciennes adresses
   { path: 'tableau', redirectTo: 'depenses' },
   { path: 'revenus', redirectTo: 'comptes' },

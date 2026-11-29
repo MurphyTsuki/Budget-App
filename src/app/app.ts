@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
@@ -27,6 +27,7 @@ function mix(hex: string, other: string, part: number): string {
 /** Coquille de l'application : page courante, barre de navigation flottante, messages. */
 @Component({
   selector: 'app-root',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
   imports: [RouterOutlet, RouterLink, EditOpModalComponent, IconComponent],
 })

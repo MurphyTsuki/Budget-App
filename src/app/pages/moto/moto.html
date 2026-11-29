@@ -111,20 +111,7 @@
 <div class="panel moto-form" #form>
   <div class="label">{{ editing() ? 'Modifier le relevé' : 'Nouveau relevé' }}</div>
   <form class="stack" (ngSubmit)="submit()">
-    <div class="chips" role="group" aria-label="Date">
-      <button type="button" class="chip" [attr.aria-pressed]="dateChoice() === 'today'" (click)="dateChoice.set('today')">
-        Aujourd'hui
-      </button>
-      <button type="button" class="chip" [attr.aria-pressed]="dateChoice() === 'yesterday'" (click)="dateChoice.set('yesterday')">
-        Hier
-      </button>
-      <button type="button" class="chip" [attr.aria-pressed]="dateChoice() === 'other'" (click)="dateChoice.set('other')">
-        Autre date
-      </button>
-    </div>
-    @if (dateChoice() === 'other') {
-      <app-date-field inputId="moto-date" [(value)]="otherDate" />
-    }
+    <app-date-choice inputId="moto-date" [(choice)]="dateChoice" [(other)]="otherDate" />
 
     <div class="grid-2">
       <div class="field">

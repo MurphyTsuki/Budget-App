@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, model, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, model, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { BudgetStore, NewOperation } from '../../budget-store';
@@ -123,6 +123,7 @@ const SHEETS: Record<SheetKind, SheetConfig> = {
  */
 @Component({
   selector: 'app-op-sheet',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './op-sheet.html',
   imports: [FormsModule, AmountFieldComponent, DateFieldComponent, FuelFieldsComponent, PhotoFieldComponent],
   host: { '(document:keydown.escape)': 'close()' },

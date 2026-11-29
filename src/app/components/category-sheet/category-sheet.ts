@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, model, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, model, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { BudgetStore } from '../../budget-store';
@@ -14,6 +14,7 @@ import { IconComponent } from '../icon/icon';
  */
 @Component({
   selector: 'app-category-sheet',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, IconComponent],
   host: { '(document:keydown.escape)': 'open.set(false)' },
   template: `

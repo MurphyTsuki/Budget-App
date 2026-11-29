@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
@@ -19,6 +19,7 @@ const RECENT = 5;
  */
 @Component({
   selector: 'app-mvola',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './mvola.html',
   imports: [RouterLink, IconComponent, OpRowComponent, OpSheetComponent, ReferenceCardComponent, MoneyPipe],
 })

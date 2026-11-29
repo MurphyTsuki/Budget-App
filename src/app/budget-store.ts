@@ -115,11 +115,10 @@ export class BudgetStore {
   readonly referenceTimes = signal<ReferenceTimes>(loadReferenceTimes());
   /** Catégories créées par l'utilisateur, après les 12 de départ */
   readonly customCategories = signal<Category[]>(loadCategories());
+  /** Ancien format des catégories retirées, gardé pour convertir les données des autres appareils */
   readonly categoryRemovals = signal<CategoryRemovals>(loadCategoryRemovals());
-  /** Toutes les catégories, même retirées (les mois passés peuvent encore les utiliser) */
-  readonly allCategories = computed(() => [...CATEGORIES, ...this.customCategories()]);
-  /** Toutes les catégories ; celles proposées pour un mois donné : categoriesOf(mois) */
-  readonly categories = this.allCategories;
+  /** Toutes les catégories, même retirées d'un mois (celles proposées pour un mois : categoriesOf) */
+  readonly categories = computed(() => [...CATEGORIES, ...this.customCategories()]);
   /** Suivi de la moto */
   readonly readings = signal<MotoReading[]>(loadReadings());
   readonly readingsDeleted = signal<Deletions>(loadReadingDeletions());
@@ -160,7 +159,6 @@ export class BudgetStore {
     effect(() => saveDeletions(this.deleted()));
     effect(() => saveReferenceTimes(this.referenceTimes()));
     effect(() => saveCategoryRemovals(this.categoryRemovals()));
-    this.migrateRemovals();
     effect(() => saveReadings(this.readings()));
     effect(() => saveReadingDeletions(this.readingsDeleted()));
     effect(() => saveFuelPrice(this.fuelPrice()));
@@ -169,6 +167,7 @@ export class BudgetStore {
       saveCategories(list);
       setCustomCategories(list);
     });
+    this.migrateRemovals();
   }
 
   /** Crée une catégorie de dépense. Renvoie un message d'erreur, ou '' si elle est créée. */
@@ -176,7 +175,7 @@ export class BudgetStore {
     const clean = name.trim().replace(/\s+/g, ' ');
     if (!clean) return 'Donne un nom à la catégorie';
     if (clean.length > 30) return 'Nom trop long (30 caractères au plus)';
-    if (this.allCategories().some((c) => c.name.toLowerCase() === clean.toLowerCase())) return 'Cette catégorie existe déjà';
+    if (this.categories().some((c) => c.name.toLowerCase() === clean.toLowerCase())) return 'Cette catégorie existe déjà';
     this.customCategories.update((list) => [...list, { name: clean, icon, color }]);
     return '';
   }
@@ -184,7 +183,7 @@ export class BudgetStore {
   /** Ajoute les catégories inconnues trouvées (fichier CSV importé) */
   addCategoriesNamed(names: string[]): void {
     for (const name of names) {
-      if (this.allCategories().some((c) => c.name === name)) continue;
+      if (this.categories().some((c) => c.name === name)) continue;
       this.customCategories.update((list) => [
         ...list,
         { name, icon: 'tag', color: CATEGORY_COLORS[list.length % CATEGORY_COLORS.length] },
@@ -206,7 +205,7 @@ export class BudgetStore {
   /** Catégories proposées pour une dépense de ce mois */
   categoriesOf(month: string): Category[] {
     const removed = new Set(this.removedIn(month).map((name) => name.toLowerCase()));
-    return this.allCategories().filter((c) => !removed.has(c.name.toLowerCase()));
+    return this.categories().filter((c) => !removed.has(c.name.toLowerCase()));
   }
 
   /**
@@ -218,7 +217,7 @@ export class BudgetStore {
       .filter(([, r]) => r.removed)
       .map(([name]) => name);
     if (!names.length) return;
-    const removed = this.allCategories()
+    const removed = this.categories()
       .filter((c) => names.includes(c.name.toLowerCase()))
       .map((c) => c.name);
     const now = Date.now();
@@ -309,8 +308,15 @@ export class BudgetStore {
     );
   }
 
+  /** Frais MVola de chaque opération (identifiant de l'opération → ligne de frais) */
+  private readonly feesByParent = computed(() => {
+    const fees = new Map<number, Operation>();
+    for (const op of this.operations()) if (op.parentId !== null) fees.set(op.parentId, op);
+    return fees;
+  });
+
   feeOf(parentId: number): Operation | undefined {
-    return this.operations().find((op) => op.parentId === parentId);
+    return this.feesByParent().get(parentId);
   }
 
   /* ---------- Budget ---------- */
@@ -326,7 +332,7 @@ export class BudgetStore {
 
     // Une catégorie retirée de ce mois reste visible si elle y a servi
     const removed = new Set(this.removedIn(month).map((name) => name.toLowerCase()));
-    const lines = this.allCategories()
+    const lines = this.categories()
       .map((category) => {
         const planned = budget?.amounts[category.name] ?? 0;
         const spent = round2(spentBy.get(category.name) ?? 0);
@@ -413,7 +419,7 @@ export class BudgetStore {
   /** Modifie une opération ; ses frais suivent sa date et prennent le montant `fees` (0 = supprimés). */
   update(id: number, changes: Partial<NewOperation>, fees?: number): void {
     const now = Date.now();
-    const fee = fees === undefined ? undefined : this.operations().find((op) => op.parentId === id);
+    const fee = fees === undefined ? undefined : this.feeOf(id);
     if (fee && fees === 0) this.markDeleted([fee.id]);
     this.operations.update((list) => {
       let next = list.map((op) => (op.id === id ? { ...op, ...this.withFuelPrice(changes, op), updatedAt: now } : op));

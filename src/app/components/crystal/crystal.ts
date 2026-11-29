@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 /** Contour du cristal : sommet (195,205), pointe (195,615) */
 const SHAPE = 'M195 205 L300 290 L300 520 L195 615 L90 520 L90 290 Z';
@@ -31,6 +31,7 @@ const PALETTES: Record<'empty' | 'green' | 'yellow' | 'red' | 'over', Palette> =
  */
 @Component({
   selector: 'app-crystal',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './crystal.html',
   host: { class: 'crystal' },
 })

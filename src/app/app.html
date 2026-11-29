@@ -83,5 +83,7 @@
   }
 </nav>
 
-<!-- Fenêtre de modification d’une opération -->
-<app-edit-op-modal />
+<!-- Fenêtre de modification d’une opération : chargée à sa première ouverture (préparée dès que l'appli est au repos) -->
+@defer (when ui.editingId() !== null; prefetch on idle) {
+  <app-edit-op-modal />
+}

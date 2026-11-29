@@ -1,4 +1,4 @@
-import { Component, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, model } from '@angular/core';
 
 import { Operation } from '../../models';
 
@@ -43,6 +43,7 @@ export function sortOperations(ops: readonly Operation[], sort: Sort): Operation
  */
 @Component({
   selector: 'app-sort-chips',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="label">Trier</span>
     @for (o of options; track o.key) {

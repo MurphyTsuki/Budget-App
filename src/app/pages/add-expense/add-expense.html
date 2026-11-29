@@ -46,20 +46,7 @@
 
   <app-photo-field inputId="add-photo" [(file)]="photo" [(name)]="photoName" />
 
-  <div class="chips" role="group" aria-label="Date">
-    <button type="button" class="chip" [attr.aria-pressed]="dateChoice() === 'today'" (click)="dateChoice.set('today')">
-      Aujourd'hui
-    </button>
-    <button type="button" class="chip" [attr.aria-pressed]="dateChoice() === 'yesterday'" (click)="dateChoice.set('yesterday')">
-      Hier
-    </button>
-    <button type="button" class="chip" [attr.aria-pressed]="dateChoice() === 'other'" (click)="dateChoice.set('other')">
-      Autre date
-    </button>
-  </div>
-  @if (dateChoice() === 'other') {
-    <app-date-field inputId="expense-date" [(value)]="otherDate" />
-  }
+  <app-date-choice inputId="expense-date" [(choice)]="dateChoice" [(other)]="otherDate" />
 
   <button type="submit" class="btn primary big">{{ submitLabel() }}</button>
 </form>

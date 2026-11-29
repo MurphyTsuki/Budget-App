@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { BudgetStore } from '../../budget-store';
@@ -22,6 +22,7 @@ const TITLES: Record<Operation['kind'], string> = {
 /** Fenêtre de modification d'une opération (ouverte par un clic sur une ligne). */
 @Component({
   selector: 'app-edit-op-modal',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './edit-op-modal.html',
   imports: [FormsModule, AmountFieldComponent, DateFieldComponent, FuelFieldsComponent, PhotoFieldComponent],
   host: {

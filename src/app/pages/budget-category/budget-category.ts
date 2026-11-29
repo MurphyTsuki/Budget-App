@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
@@ -18,6 +18,7 @@ const RING = 2 * Math.PI * 50;
  */
 @Component({
   selector: 'app-budget-category',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './budget-category.html',
   imports: [RouterLink, IconComponent, OpRowComponent, SortChipsComponent, MoneyPipe],
 })
