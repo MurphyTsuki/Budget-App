@@ -737,6 +737,25 @@ h3 {
   margin-bottom: 12px;
 }
 
+.month-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Petit interrupteur (% / Ar) */
+.seg.mini button {
+  padding: 4px 12px;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.seg.mini button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+
 .page-gap {
   margin-top: 16px;
 }

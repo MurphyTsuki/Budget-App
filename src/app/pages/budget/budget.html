@@ -29,7 +29,15 @@
   } @else {
     <button type="button" class="round-btn" disabled aria-label="Mois précédent"><app-icon name="left" /></button>
   }
-  <span class="label strong">{{ title() }}</span>
+  <span class="month-nav-center">
+    <span class="label strong">{{ title() }}</span>
+    @if (v.budget) {
+      <span class="seg mini" role="group" aria-label="Affichage des lignes">
+        <button type="button" [attr.aria-pressed]="display() === 'percent'" (click)="setDisplay('percent')">%</button>
+        <button type="button" [attr.aria-pressed]="display() === 'amount'" (click)="setDisplay('amount')">Ar</button>
+      </span>
+    }
+  </span>
   <a class="round-btn" [routerLink]="['/budget', next()]" aria-label="Mois suivant"><app-icon name="right" /></a>
 </div>
 
@@ -61,7 +69,11 @@
           @if (percentClass(line.percent); as state) {
             <span class="facet {{ state }}" aria-hidden="true"></span>
           }
-          {{ line.percent === null ? '—' : line.percent + '%' }}
+          @if (display() === 'percent') {
+            {{ line.percent === null ? '—' : line.percent + '%' }}
+          } @else {
+            <span>{{ num(line.spent) }} <span class="muted">/ {{ line.budget | money }}</span></span>
+          }
         </span>
         <app-icon name="right" class="faint" />
       </a>

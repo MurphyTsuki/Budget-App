@@ -6,7 +6,20 @@ import { CategorySheetComponent } from '../../components/category-sheet/category
 import { IconComponent } from '../../components/icon/icon';
 import { MAX_BUDGET_EDITS } from '../../models';
 import { MoneyPipe } from '../../pipes';
-import { FIRST_MONTH, monthLabel, monthOf, shiftMonth, todayISO } from '../../utils';
+import { FIRST_MONTH, formatNumber, monthLabel, monthOf, shiftMonth, todayISO } from '../../utils';
+
+/** Les lignes du budget en pourcentage consommé, ou en sommes (dépensé / prévu) */
+type Display = 'percent' | 'amount';
+
+const DISPLAY_KEY = 'budgetDisplay';
+
+function loadDisplay(): Display {
+  try {
+    return localStorage.getItem(DISPLAY_KEY) === 'amount' ? 'amount' : 'percent';
+  } catch {
+    return 'percent';
+  }
+}
 
 /** Mois de l'adresse ("AAAA-MM"), sinon le mois en cours (jamais avant le premier mois suivi). */
 export function routeMonth(value: string | undefined): string {
@@ -50,6 +63,21 @@ export class BudgetComponent {
 
   protected readonly percentClass = percentClass;
   protected readonly categoryCount = computed(() => this.store.categoriesOf(this.current()).length);
+  protected readonly display = signal<Display>(loadDisplay());
+
+  protected setDisplay(display: Display): void {
+    this.display.set(display);
+    try {
+      localStorage.setItem(DISPLAY_KEY, display);
+    } catch {
+      // Préférence non gardée : sans gravité
+    }
+  }
+
+  protected num(n: number): string {
+    return formatNumber(n);
+  }
+
   /** Fenêtre « Nouvelle catégorie » */
   protected readonly creating = signal(false);
 }
