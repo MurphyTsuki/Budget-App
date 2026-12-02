@@ -1633,11 +1633,11 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 
-/* MVola : dépôt vert, retrait rouge, transfert jaune */
+/* MVola : dépôt vert, retrait rouge, réception bleue, transfert jaune */
 .mv-actions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
   margin-top: 16px;
 }
 
@@ -1645,9 +1645,9 @@ h3 {
   display: grid;
   justify-items: center;
   gap: 8px;
-  padding: 16px 8px 12px;
+  padding: 14px 4px 12px;
   border-radius: 20px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   text-align: center;
   transition: transform 0.15s;
@@ -1685,6 +1685,17 @@ h3 {
 .mv-act.ret .mv-ic {
   background: #ef7466;
   color: #3a0d08;
+}
+
+.mv-act.rec {
+  color: #a9d2fa;
+  background: rgba(127, 184, 240, 0.16);
+  border: 1px solid rgba(127, 184, 240, 0.5);
+}
+
+.mv-act.rec .mv-ic {
+  background: #7fb8f0;
+  color: #0b2440;
 }
 
 .mv-act.tra {

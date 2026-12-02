@@ -20,6 +20,7 @@ export type SheetKind =
   | 'especes'
   | 'depot-mvola'
   | 'retrait-mvola'
+  | 'reception-mvola'
   | 'transfert-mvola';
 
 interface SheetConfig {
@@ -102,6 +103,14 @@ const SHEETS: Record<SheetKind, SheetConfig> = {
     fees: true,
     done: 'Retrait enregistré, espèces mises à jour',
     build: (amount, description, date) => ({ kind: 'retrait-mvola', account: 'mvola', amount, description, date, category: null, channel: null }),
+  },
+  'reception-mvola': {
+    label: 'MVola',
+    title: 'Recevoir',
+    hint: "Argent reçu sur MVola (remboursement, cadeau...). Il ne compte pas dans le budget.",
+    description: { required: true, placeholder: 'Ex: Remboursement de Hery' },
+    done: 'Réception enregistrée',
+    build: (amount, description, date) => ({ kind: 'revenu', account: 'mvola', amount, description, date, category: null, channel: null }),
   },
   'transfert-mvola': {
     label: "Transfert d'argent",

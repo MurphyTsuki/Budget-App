@@ -13,8 +13,8 @@ import { MONTHS, monthOf, todayISO } from '../../utils';
 const RECENT = 5;
 
 /**
- * MVola (mobile money) : alimenté uniquement depuis les espèces.
- * Dépôt (vert), retrait (rouge) et transfert (jaune) ; les frais vont dans Crédit Telma.
+ * MVola (mobile money) : alimenté par les espèces ou par l'argent reçu.
+ * Dépôt (vert), retrait (rouge), réception (bleu) et transfert (jaune) ; les frais vont dans Crédit Telma.
  * Adresse : #/comptes/mvola
  */
 @Component({
