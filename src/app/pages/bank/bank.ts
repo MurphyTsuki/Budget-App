@@ -3,10 +3,14 @@ import { RouterLink } from '@angular/router';
 
 import { BudgetStore } from '../../budget-store';
 import { IconComponent } from '../../components/icon/icon';
+import { OpRowComponent } from '../../components/op-row/op-row';
 import { OpSheetComponent, SheetKind } from '../../components/op-sheet/op-sheet';
 import { ReferenceCardComponent } from '../../components/reference-card/reference-card';
 import { MoneyPipe } from '../../pipes';
 import { monthOf, round2, todayISO } from '../../utils';
+
+/** Nombre d'opérations affichées sous les boutons */
+const RECENT = 15;
 
 /** Les trois façons de dépenser depuis la banque */
 const EXPENSE_CHOICES: { kind: SheetKind; title: string; text: string; icon: string }[] = [
@@ -20,7 +24,7 @@ const EXPENSE_CHOICES: { kind: SheetKind; title: string; text: string; icon: str
   selector: 'app-bank',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './bank.html',
-  imports: [RouterLink, IconComponent, OpSheetComponent, ReferenceCardComponent, MoneyPipe],
+  imports: [RouterLink, IconComponent, OpRowComponent, OpSheetComponent, ReferenceCardComponent, MoneyPipe],
 })
 export class BankComponent {
   protected readonly store = inject(BudgetStore);
@@ -29,6 +33,9 @@ export class BankComponent {
   /** Fenêtre « Quel type de dépense ? » */
   protected readonly choosing = signal(false);
   protected readonly sheet = signal<SheetKind | null>(null);
+
+  /** Dernières opérations du compte (les plus récentes d'abord) */
+  protected readonly recent = computed(() => this.store.operationsOf('banque').slice(0, RECENT));
 
   /** Variation du solde depuis le début du mois */
   protected readonly monthChange = computed(() => {

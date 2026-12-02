@@ -36,7 +36,7 @@ function loadUnit(): Unit {
 }
 
 /**
- * Moto : consommation moyenne en haut, journal des relevés et des pleins, nouveau relevé en bas.
+ * Moto : nouveau relevé en haut, puis la consommation moyenne et le journal des relevés et des pleins.
  * Les dépenses Essence y apparaissent toutes seules. Adresse : #/moto
  */
 @Component({

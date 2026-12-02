@@ -20,6 +20,15 @@
   </div>
 </div>
 
+<div class="section-head"><span class="label">Dernières opérations</span></div>
+<div class="stack tight">
+  @for (op of recent(); track op.id) {
+    <app-op-row [op]="op" [showDate]="true" />
+  } @empty {
+    <p class="hint">Aucune opération bancaire pour l'instant</p>
+  }
+</div>
+
 @if (choosing()) {
   <div class="modal" (click)="onBackdropClick($event)" (keydown.escape)="choosing.set(false)">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="choice-title">
