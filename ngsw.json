@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796056720104,
+  "timestamp": 1796191334213,
   "index": "/Budget-App/index.html",
   "assetGroups": [
     {
@@ -14,7 +14,9 @@
         "/Budget-App/chunk-37JFUHJR.js",
         "/Budget-App/chunk-3AYCT2YT.js",
         "/Budget-App/chunk-3KU7JRQU.js",
+        "/Budget-App/chunk-4VDLUVOZ.js",
         "/Budget-App/chunk-7QEYTS4J.js",
+        "/Budget-App/chunk-COXVCQKZ.js",
         "/Budget-App/chunk-CSTZS2K4.js",
         "/Budget-App/chunk-DJAH2EXA.js",
         "/Budget-App/chunk-EAATQWVJ.js",
@@ -34,8 +36,6 @@
         "/Budget-App/chunk-OEW5YCC7.js",
         "/Budget-App/chunk-QW2OZIP5.js",
         "/Budget-App/chunk-RHVGJFJV.js",
-        "/Budget-App/chunk-S3OCSVIS.js",
-        "/Budget-App/chunk-TMUUJA4G.js",
         "/Budget-App/chunk-UEMV6DRX.js",
         "/Budget-App/chunk-YSGJVNDT.js",
         "/Budget-App/chunk-YT5KNLYM.js",
@@ -43,9 +43,9 @@
         "/Budget-App/chunk-ZIYJVMLF.js",
         "/Budget-App/favicon.ico",
         "/Budget-App/index.html",
-        "/Budget-App/main-M3NZB326.js",
+        "/Budget-App/main-NPZXBSWF.js",
         "/Budget-App/manifest.webmanifest",
-        "/Budget-App/styles-KWIKI4NH.css"
+        "/Budget-App/styles-ER6BVRUF.css"
       ],
       "patterns": []
     },
@@ -95,7 +95,9 @@
     "/Budget-App/chunk-37JFUHJR.js": "9ce54db0f07e1499d2bebc6db25cd69da3b8339f",
     "/Budget-App/chunk-3AYCT2YT.js": "0e750fad0f9931154c6a8ad2b5dc74305368a7b4",
     "/Budget-App/chunk-3KU7JRQU.js": "fe5c77fb143507cc97aeb36ca6accebf54c7eba0",
+    "/Budget-App/chunk-4VDLUVOZ.js": "236bef61c1377e2ba809d124ed8161815dd6312c",
     "/Budget-App/chunk-7QEYTS4J.js": "f75eac5eaa14ea5ff1304cbec9d15a83a2f41bc3",
+    "/Budget-App/chunk-COXVCQKZ.js": "abbd91bdaa18e03a52293fe7ed4dba35d40e8506",
     "/Budget-App/chunk-CSTZS2K4.js": "dd6f5dff70186fcaaf255a17c3c53a3fee2e7e8f",
     "/Budget-App/chunk-DJAH2EXA.js": "1b503fafe3c61aba2f39806059efaa61dd955641",
     "/Budget-App/chunk-EAATQWVJ.js": "7db7f867c8cd58e688eb4ff23be94d35f0942e9c",
@@ -115,8 +117,6 @@
     "/Budget-App/chunk-OEW5YCC7.js": "b0be9fc7351918b701a053c39883b2bbec16a720",
     "/Budget-App/chunk-QW2OZIP5.js": "fe0154c2f55d0eee99a06517ad207f37daa7e5cf",
     "/Budget-App/chunk-RHVGJFJV.js": "9ae18a134a8cf70e3f6bf057e8076c8ac0661bad",
-    "/Budget-App/chunk-S3OCSVIS.js": "512defb6a0f2bf2efda13a4211a09da72b5a790a",
-    "/Budget-App/chunk-TMUUJA4G.js": "2220a9f5be9ddc14722e0850d557b0e751eb6391",
     "/Budget-App/chunk-UEMV6DRX.js": "2ac68c7fd0fb6d0b69bc4b606821f5d90ee17430",
     "/Budget-App/chunk-YSGJVNDT.js": "20e755356dda32441d3323e33de4044a52a1fef3",
     "/Budget-App/chunk-YT5KNLYM.js": "777b7cbc37ecb4d23c9bb7002e19bede9feac8ef",
@@ -128,8 +128,8 @@
     "/Budget-App/icons/volako-512.png": "ab16a329766478c5f4c3692eaca28b660bd99765",
     "/Budget-App/icons/volako-maskable-192.png": "0d28d97c6372b27cdd15ccdf23be5996e6a76e26",
     "/Budget-App/icons/volako-maskable-512.png": "83ab95982d333c7e3cb4d87f5796f7a68c47abe7",
-    "/Budget-App/index.html": "a90cfc2acd7dffd16e2b1b7c396b0c6471bed1a4",
-    "/Budget-App/main-M3NZB326.js": "9ebd1103cea2120c3352357daef67ae0966bb43f",
+    "/Budget-App/index.html": "313276d2c8ef91844c385ea86a45c3dc9f707fe7",
+    "/Budget-App/main-NPZXBSWF.js": "445c9db040720c470fd6b34123a6ecaa10bbf284",
     "/Budget-App/manifest.webmanifest": "fb1a1f3db80ce581a25f853b96301b4a40186d92",
     "/Budget-App/media/jetbrains-mono-latin-400-normal-3OOWLGQ2.woff2": "3ae621518210e658f2cec928e0c3aede6d0cefe2",
     "/Budget-App/media/jetbrains-mono-latin-400-normal-WDD34GPP.woff": "3e355855b3176861039c7ad0426c9c54d706ac40",
@@ -155,7 +155,7 @@
     "/Budget-App/media/outfit-latin-ext-400-normal-ZJBXP5IH.woff2": "0458c8bbf863602f879f5f011b50f44e6d25e71c",
     "/Budget-App/media/outfit-latin-ext-500-normal-6CLYNG6P.woff": "0b2a39704aec442339498e1e01f17d29d9f5ec4f",
     "/Budget-App/media/outfit-latin-ext-500-normal-LUXIOPCH.woff2": "ffe08eb668eb47e9849b25bf93d0bd553fdacca0",
-    "/Budget-App/styles-KWIKI4NH.css": "45daf5e5ff2a1a971e0b6c1abb5571aa5ba0bed9"
+    "/Budget-App/styles-ER6BVRUF.css": "52aa6e7a437b929daeb7cfb48b655c4555022834"
   },
   "navigationUrls": [
     {
