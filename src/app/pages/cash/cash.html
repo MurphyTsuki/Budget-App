@@ -15,4 +15,13 @@
 
 <button type="button" class="link-btn" (click)="sheet.set('especes')">+ Ajouter des espèces</button>
 
+<div class="section-head"><span class="label">Dernières opérations</span></div>
+<div class="stack tight">
+  @for (op of recent(); track op.id) {
+    <app-op-row [op]="op" [showDate]="true" />
+  } @empty {
+    <p class="hint">Aucune opération en espèces pour l'instant</p>
+  }
+</div>
+
 <app-op-sheet [(kind)]="sheet" />
