@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1796450938435,
+  "timestamp": 1796634974126,
   "index": "/Budget-App/index.html",
   "assetGroups": [
     {
@@ -45,7 +45,7 @@
         "/Budget-App/index.html",
         "/Budget-App/main-XRZHXI2F.js",
         "/Budget-App/manifest.webmanifest",
-        "/Budget-App/styles-AISP43IR.css"
+        "/Budget-App/styles-E7DJ2FHO.css"
       ],
       "patterns": []
     },
@@ -128,7 +128,7 @@
     "/Budget-App/icons/volako-512.png": "ab16a329766478c5f4c3692eaca28b660bd99765",
     "/Budget-App/icons/volako-maskable-192.png": "0d28d97c6372b27cdd15ccdf23be5996e6a76e26",
     "/Budget-App/icons/volako-maskable-512.png": "83ab95982d333c7e3cb4d87f5796f7a68c47abe7",
-    "/Budget-App/index.html": "54c263e4b534bc9df004a3638fc35ce4bfd72d9e",
+    "/Budget-App/index.html": "89d0b647b2a11de92de75a8a6cba844329e77579",
     "/Budget-App/main-XRZHXI2F.js": "dd7f89cd9cfb70cd67f5f906681dbb2b80ffe1e1",
     "/Budget-App/manifest.webmanifest": "fb1a1f3db80ce581a25f853b96301b4a40186d92",
     "/Budget-App/media/jetbrains-mono-latin-400-normal-3OOWLGQ2.woff2": "3ae621518210e658f2cec928e0c3aede6d0cefe2",
@@ -155,7 +155,7 @@
     "/Budget-App/media/outfit-latin-ext-400-normal-ZJBXP5IH.woff2": "0458c8bbf863602f879f5f011b50f44e6d25e71c",
     "/Budget-App/media/outfit-latin-ext-500-normal-6CLYNG6P.woff": "0b2a39704aec442339498e1e01f17d29d9f5ec4f",
     "/Budget-App/media/outfit-latin-ext-500-normal-LUXIOPCH.woff2": "ffe08eb668eb47e9849b25bf93d0bd553fdacca0",
-    "/Budget-App/styles-AISP43IR.css": "7a015f813620d0f84d73e9a5f21b5a7001dff1fa"
+    "/Budget-App/styles-E7DJ2FHO.css": "6917ed178d0e4b4473370cb452d1bfac7decf617"
   },
   "navigationUrls": [
     {
