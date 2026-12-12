@@ -98,6 +98,53 @@ export function isoToFr(iso: string): string {
   return `${d}/${m}/${y}`;
 }
 
+/** Lundi de la semaine d'une date ISO (les semaines vont du lundi au dimanche). */
+export function weekStart(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return addDaysISO(iso, -((new Date(y, m - 1, d).getDay() + 6) % 7));
+}
+
+/** Lundi ISO -> "Du 30 nov. au 6 déc." */
+export function weekLabel(start: string): string {
+  const short = (iso: string) => {
+    const [, m, d] = iso.split('-').map(Number);
+    return `${d} ${SHORT_MONTHS[m - 1]}`;
+  };
+  return `Du ${short(start)} au ${short(addDaysISO(start, 6))}`;
+}
+
+export interface Week<T> {
+  /** Lundi de la semaine (ISO) */
+  start: string;
+  label: string;
+  /** Semaine en cours : affichée en entier ; les semaines passées sont repliées */
+  current: boolean;
+  items: T[];
+}
+
+/** Regroupe une liste déjà triée par date (récent ou ancien d'abord) par semaine, sans changer l'ordre. */
+export function groupByWeek<T>(items: readonly T[], dateOf: (item: T) => string): Week<T>[] {
+  const thisWeek = weekStart(todayISO());
+  const weeks: Week<T>[] = [];
+  for (const item of items) {
+    const start = weekStart(dateOf(item));
+    let week = weeks.at(-1);
+    if (week?.start !== start) {
+      week = { start, label: weekLabel(start), current: start >= thisWeek, items: [] };
+      weeks.push(week);
+    }
+    week.items.push(item);
+  }
+  return weeks;
+}
+
+/** Ensemble avec la clé ajoutée si elle n'y était pas, retirée sinon (semaines dépliées) */
+export function toggled(set: ReadonlySet<string>, key: string): ReadonlySet<string> {
+  const next = new Set(set);
+  if (!next.delete(key)) next.add(key);
+  return next;
+}
+
 /* ---------- Montants ---------- */
 
 /** Arrondi à 2 décimales (évite les résultats du type 0,30000000000000004). */

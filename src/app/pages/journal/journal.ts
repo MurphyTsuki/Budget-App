@@ -6,12 +6,13 @@ import { OpRowComponent } from '../../components/op-row/op-row';
 import { DEFAULT_SORT, Sort, SortChipsComponent, sortOperations } from '../../components/sort-chips/sort-chips';
 import { AccountKey, Operation } from '../../models';
 import { MoneyPipe } from '../../pipes';
-import { FIRST_MONTH, dayLabel, monthLabel, monthOf, round2, shiftMonth, todayISO } from '../../utils';
+import { FIRST_MONTH, dayLabel, groupByWeek, monthLabel, monthOf, round2, shiftMonth, todayISO, toggled } from '../../utils';
 
 type Filter = 'tout' | AccountKey;
 
 /**
  * Journal des dépenses : toutes les opérations du mois, groupées par jour (ou triées par montant, A→Z).
+ * Seule la semaine en cours est dépliée ; les semaines passées tiennent sur une ligne (un clic les déplie).
  * Filtres par compte ; un clic sur une ligne ouvre la fenêtre de modification. Adresse : #/depenses
  */
 @Component({
@@ -63,6 +64,21 @@ export class JournalComponent {
     for (const group of groups) group.spent = spentOf(group.ops);
     return groups;
   });
+
+  /** Les jours regroupés par semaine, avec le total dépensé et le nombre d'opérations */
+  protected readonly weeks = computed(() =>
+    groupByWeek(this.days(), (day) => day.date).map((week) => {
+      const ops = week.items.flatMap((day) => day.ops);
+      return { ...week, spent: spentOf(ops), count: ops.length };
+    }),
+  );
+
+  /** Semaines passées dépliées (lundi ISO) */
+  protected readonly unfolded = signal<ReadonlySet<string>>(new Set());
+
+  protected toggleWeek(start: string): void {
+    this.unfolded.update((set) => toggled(set, start));
+  }
 
   protected shift(n: number): void {
     this.month.update((month) => shiftMonth(month, n));

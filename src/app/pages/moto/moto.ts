@@ -16,10 +16,12 @@ import {
   dayLabel,
   formatMoney,
   formatNumber,
+  groupByWeek,
   monthOf,
   parseAmount,
   parseNumber,
   todayISO,
+  toggled,
 } from '../../utils';
 
 /** km/L ou L/100 km */
@@ -58,6 +60,16 @@ export class MotoComponent {
   protected readonly stats = computed(() => motoStats(this.store.motoEvents(), this.month));
   /** Le plus récent en haut */
   protected readonly journal = computed(() => [...this.store.motoEvents()].reverse());
+  /** Journal par semaine : la semaine en cours dépliée, les passées résumées sur une ligne */
+  protected readonly weeks = computed(() =>
+    groupByWeek(this.journal(), (e) => e.date).map((week) => ({
+      ...week,
+      km: week.items.reduce((sum, e) => sum + (e.distance ?? 0), 0),
+      liters: week.items.reduce((sum, e) => sum + e.added, 0),
+    })),
+  );
+  /** Semaines passées dépliées (lundi ISO) */
+  protected readonly unfolded = signal<ReadonlySet<string>>(new Set());
 
   /** Consommation moyenne dans l'unité choisie */
   protected readonly average = computed(() => this.consumption(this.stats().kmPerL));
@@ -107,6 +119,10 @@ export class MotoComponent {
     if (e.fuelLeft !== null) parts.push(`restait ${formatNumber(e.fuelLeft)} L`);
     if (e.op) parts.push(formatMoney(e.op.amount));
     return parts.join(' · ');
+  }
+
+  protected toggleWeek(start: string): void {
+    this.unfolded.update((set) => toggled(set, start));
   }
 
   protected open(e: MotoEvent): void {

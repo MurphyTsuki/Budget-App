@@ -100,43 +100,64 @@
   <span class="label faint">{{ journal().length }} ligne{{ journal().length > 1 ? 's' : '' }}</span>
 </div>
 <div class="stack tight">
-  @for (e of journal(); track e.key) {
-    <div
-      class="op clickable"
-      role="button"
-      tabindex="0"
-      [class.editing]="!!e.reading && editing()?.id === e.reading.id"
-      (click)="open(e)"
-      (keydown.enter)="open(e)"
-    >
-      @if (e.op) {
-        <span class="bubble tinted" [style.--c]="fuelColor"><app-icon name="fuel" /></span>
-      } @else {
-        <span class="bubble"><app-icon name="gauge" /></span>
-      }
-      <span class="op-info">
-        <span class="op-title">
-          @if (e.km !== null) {
-            {{ num(e.km) }} km
-          } @else {
-            {{ e.op ? e.op.description : 'Essence ajoutée' }}
+  @for (week of weeks(); track week.start) {
+    @if (!week.current) {
+      <button type="button" class="week-fold" [attr.aria-expanded]="unfolded().has(week.start)" (click)="toggleWeek(week.start)">
+        <span class="week-fold-info">
+          <span class="week-fold-title">{{ week.label }}</span>
+          <span class="label">Semaine · {{ week.items.length }} ligne{{ week.items.length > 1 ? 's' : '' }}</span>
+        </span>
+        <span class="moto-side">
+          @if (week.km) {
+            <span class="num">{{ num(week.km) }} km</span>
+          }
+          @if (week.liters) {
+            <span class="label">+{{ num(week.liters) }} L</span>
           }
         </span>
-        <span class="op-sub">{{ details(e) }}</span>
-      </span>
-      <span class="moto-side">
-        @if (e.added) {
-          <span class="num">+{{ num(e.added) }} L</span>
-        }
-        @if (consumption(e.kmPerL); as c) {
-          <span class="label">{{ c }} {{ unitLabel() }}</span>
-        }
-      </span>
-    </div>
+        <app-icon name="right" class="week-fold-chevron" />
+      </button>
+    }
+    @if (week.current || unfolded().has(week.start)) {
+      @for (e of week.items; track e.key) {
+        <div
+          class="op clickable"
+          role="button"
+          tabindex="0"
+          [class.editing]="!!e.reading && editing()?.id === e.reading.id"
+          (click)="open(e)"
+          (keydown.enter)="open(e)"
+        >
+          @if (e.op) {
+            <span class="bubble tinted" [style.--c]="fuelColor"><app-icon name="fuel" /></span>
+          } @else {
+            <span class="bubble"><app-icon name="gauge" /></span>
+          }
+          <span class="op-info">
+            <span class="op-title">
+              @if (e.km !== null) {
+                {{ num(e.km) }} km
+              } @else {
+                {{ e.op ? e.op.description : 'Essence ajoutée' }}
+              }
+            </span>
+            <span class="op-sub">{{ details(e) }}</span>
+          </span>
+          <span class="moto-side">
+            @if (e.added) {
+              <span class="num">+{{ num(e.added) }} L</span>
+            }
+            @if (consumption(e.kmPerL); as c) {
+              <span class="label">{{ c }} {{ unitLabel() }}</span>
+            }
+          </span>
+        </div>
+      }
+    }
   } @empty {
     <div class="panel empty-card">
       Aucun relevé pour l'instant.<br />
-      Note ton kilométrage ci-dessous ; tes dépenses Essence s'ajouteront ici toutes seules.
+      Note ton kilométrage ci-dessus ; tes dépenses Essence s'ajouteront ici toutes seules.
     </div>
   }
 </div>

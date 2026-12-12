@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
 import { BudgetStore } from './budget-store';
-import { addDaysISO, todayISO } from './utils';
+import { addDaysISO, groupByWeek, todayISO, weekLabel, weekStart } from './utils';
 import { choiceOfDate, dateOfChoice } from './components/date-choice/date-choice';
 
 const store = () => TestBed.inject(BudgetStore);
@@ -60,5 +60,22 @@ describe('dateOfChoice', () => {
   it('retrouve le raccourci d’une date déjà saisie', () => {
     expect(choiceOfDate(todayISO()).choice).toBe('today');
     expect(choiceOfDate('2026-11-05')).toEqual({ choice: 'other', other: '05/11/2026' });
+  });
+});
+
+describe('semaines', () => {
+  it('commencent le lundi', () => {
+    expect(weekStart('2026-12-13')).toBe('2026-12-07');
+    expect(weekStart('2026-12-07')).toBe('2026-12-07');
+    expect(weekStart('2026-12-01')).toBe('2026-11-30');
+    expect(weekLabel('2026-11-30')).toBe('Du 30 nov. au 6 déc.');
+  });
+
+  it('seule la semaine en cours est dépliée', () => {
+    const today = todayISO();
+    const weeks = groupByWeek([today, addDaysISO(today, -7), addDaysISO(today, -8)], (d) => d);
+    expect(weeks[0].current).toBe(true);
+    expect(weeks.slice(1).every((w) => !w.current)).toBe(true);
+    expect(weeks.flatMap((w) => w.items)).toHaveLength(3);
   });
 });

@@ -33,18 +33,35 @@
     }
   </div>
 } @else {
-  @for (day of days(); track day.date) {
-    <div class="section-head">
-      <span class="label">{{ day.label }}</span>
-      @if (day.spent > 0) {
-        <span class="label num">− {{ day.spent | money }}</span>
+  @for (week of weeks(); track week.start) {
+    @let open = week.current || unfolded().has(week.start);
+    @if (!week.current) {
+      <button type="button" class="week-fold" [attr.aria-expanded]="open" (click)="toggleWeek(week.start)">
+        <span class="week-fold-info">
+          <span class="week-fold-title">{{ week.label }}</span>
+          <span class="label">Semaine · {{ week.count }} opération{{ week.count > 1 ? 's' : '' }}</span>
+        </span>
+        @if (week.spent > 0) {
+          <span class="num">− {{ week.spent | money }}</span>
+        }
+        <app-icon name="right" class="week-fold-chevron" />
+      </button>
+    }
+    @if (open) {
+      @for (day of week.items; track day.date) {
+        <div class="section-head">
+          <span class="label">{{ day.label }}</span>
+          @if (day.spent > 0) {
+            <span class="label num">− {{ day.spent | money }}</span>
+          }
+        </div>
+        <div class="stack tight">
+          @for (op of day.ops; track op.id) {
+            <app-op-row [op]="op" />
+          }
+        </div>
       }
-    </div>
-    <div class="stack tight">
-      @for (op of day.ops; track op.id) {
-        <app-op-row [op]="op" />
-      }
-    </div>
+    }
   } @empty {
     <div class="panel empty-card page-gap">Aucune opération ce mois-ci</div>
   }

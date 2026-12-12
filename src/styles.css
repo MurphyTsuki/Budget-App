@@ -208,6 +208,41 @@ h3 {
   margin: 20px 2px 12px;
 }
 
+/* Semaine passée repliée (journal des dépenses, journal moto) : un clic la déplie */
+.week-fold {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.week-fold-info {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.week-fold-title {
+  font-size: 15px;
+}
+
+.week-fold-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.week-fold[aria-expanded='true'] .week-fold-chevron {
+  transform: rotate(90deg);
+}
+
 .hero-number {
   font-size: 48px;
   font-weight: 200;
